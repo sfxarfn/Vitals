@@ -7,8 +7,9 @@ import SwiftUI
 /// on the clipboard, and its card is mostly there to say what that is.
 ///
 /// A press pastes into the app you were typing in and closes the panel; ⌥ copies
-/// only and leaves it open. Nothing reorders on a press: the check moves to the
-/// row you pressed, and the row stays under the pointer.
+/// only and leaves it open. A pressed row swaps places with the card: the two
+/// glide into each other's slot — matched geometry on the clip's id — so the
+/// card is always what a paste gives you and the eye can follow where each went.
 extension NotchView {
 
     var clipboardPage: some View {
@@ -22,6 +23,11 @@ extension NotchView {
                             ClipButton(clip: latest, action: pressClip) {
                                 latestCard(latest, at: context.date)
                             }
+                            // A new identity per clip, so a swap removes the
+                            // old card and inserts the new one — which is what
+                            // lets the matched geometry fly it in from its row.
+                            .id(latest.id)
+                            .matchedGeometryEffect(id: latest.id, in: clipSwap)
                             // An exact third, not a layout priority: the card
                             // must not widen when the copy is long.
                             .frame(width: (geo.size.width - 4) / 3)
@@ -31,6 +37,7 @@ extension NotchView {
                                     ClipButton(clip: clip, action: pressClip) {
                                         clipRow(clip, at: context.date)
                                     }
+                                    .matchedGeometryEffect(id: clip.id, in: clipSwap)
                                 }
                             }
                             .frame(maxWidth: .infinity, maxHeight: .infinity, alignment: .top)
@@ -60,7 +67,12 @@ extension NotchView {
     /// grant, or with a password field focused, a press can only copy — the
     /// panel then stays open, since nothing happened behind it to look at.
     private func pressClip(_ clip: Clip) {
-        clipboard.restore(clip)
+        // The swap is the one change animated here. Snappy rather than bouncy:
+        // the two travel past each other, and an overshoot would cross them
+        // twice.
+        withAnimation(reduceMotion ? .easeOut(duration: 0.15) : .snappy(duration: 0.35)) {
+            clipboard.restore(clip)
+        }
         let copyOnly = NSEvent.modifierFlags.contains(.option)
         guard !copyOnly, clipboard.canPaste else { return }
         NotchController.shared?.shrink()

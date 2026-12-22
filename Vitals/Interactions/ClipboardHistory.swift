@@ -45,8 +45,8 @@ final class ClipboardHistory {
 
     private(set) var clips: [Clip] = []
     /// What a paste would produce right now. Moves on a fresh copy and on a
-    /// put-back; the list itself never reorders on a put-back, so the row you
-    /// pressed is still under the pointer.
+    /// put-back. Always the first clip: a put-back swaps the clip into first
+    /// place (see `restore`), so the page's card is what a paste gives you.
     private(set) var liveID: UUID?
 
     private let pasteboard = NSPasteboard.general
@@ -184,9 +184,11 @@ final class ClipboardHistory {
 
     // MARK: Putting one back
 
-    /// Writes the clip back exactly as it was copied. The count this write
-    /// produces is marked seen, so the watcher does not file Vitals' own write
-    /// as a new copy and move the row out from under the pointer.
+    /// Writes the clip back exactly as it was copied, and swaps it into first
+    /// place with whatever held it — a swap, not a move to the top, so the
+    /// clips between them keep their order and only two things change place.
+    /// The count this write produces is marked seen, so the watcher does not
+    /// file Vitals' own write as a new copy and stamp it with a fresh age.
     func restore(_ clip: Clip) {
         pasteboard.clearContents()
         let items = clip.items.map { reps -> NSPasteboardItem in
@@ -197,6 +199,9 @@ final class ClipboardHistory {
         pasteboard.writeObjects(items)
         seen = pasteboard.changeCount
         liveID = clip.id
+        if let index = clips.firstIndex(where: { $0.id == clip.id }), index > 0 {
+            clips.swapAt(0, index)
+        }
     }
 
     /// Whether a ⌘V sent now would land. Posting keys needs the Accessibility

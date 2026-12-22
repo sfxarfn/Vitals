@@ -149,6 +149,9 @@ struct NotchView: View {
     /// grows out of the tile — or the degree — that was clicked, and shrinks
     /// back into it on the way out.
     @Namespace var panelGrow
+    /// Shared by the Clipboard page's card and rows, so a pressed row and the
+    /// card glide into each other's place instead of swapping in a cut.
+    @Namespace var clipSwap
     /// Bumped by the Now Playing skip buttons, so their glyphs bounce on the
     /// tap even when the track change takes a moment to arrive.
     @State var skipBounce = 0
