@@ -54,7 +54,8 @@ which subsystem is talking before you read anything.
   as the floor. Decided fresh on every open; the last page is not remembered.
   - **File Tray** — a drop box that holds files and hands them to AirDrop
   - **Meeting** — a feature page, always there. With no call it says "No
-    meeting" and nothing else. It is the way back: after sharing a screen or an
+    meeting" and the whole page becomes the way to past ones: a press opens the
+    Meetings window. During a call it is the way back: after sharing a screen or an
     hour in another window the call is buried under something, so the page names
     it — app, room (the Meet code, or the call window's title) and elapsed time — and
     clicking the app tile or the room brings that exact window forward. No
@@ -201,3 +202,24 @@ Panel is that Interaction opened further.
   mark is the word in a box, the way iOS marks the same condition — no lock and
   no shield, both of which already mean "encrypted" rather than "routed
   elsewhere". Peek draws the same badge in its network row.
+
+---
+
+## Meetings window
+
+The one surface that is not the notch, besides Settings. A month and what was
+said in it does not fit in three notch heights, and it is looked up at a desk
+rather than glanced at. It opens only when asked for: **Meetings** in the
+notch's right-click menu, or the Meeting page while no call is on.
+
+- **The month** — a bar under each day as long as its meetings were, faint until
+  something of yours is behind it: a note or a transcript.
+- **The day** — its meetings as cards. Calendar events count when they are timed
+  and have other people or a call link, and were not cancelled or declined, so
+  birthdays and focus blocks stay out. A call Vitals saw that no event claims is
+  listed too, marked as not on the calendar.
+- **The meeting** — a note you type, always in view, before and after the call.
+  A call with a transcript shows it above the note as a conversation, and its
+  speakers can be renamed. Nothing records calls yet.
+
+The calendar is read, never written.

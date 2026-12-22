@@ -158,6 +158,7 @@ struct SettingsView: View {
 enum SettingsWindow {
     private static weak var window: NSWindow?
     private static var closeObserver: NSObjectProtocol?
+    static var isOpen: Bool { window != nil }
 
     /// The window SwiftUI opened, the first time and on every reopen — the
     /// scene may hand back the same window or a new one.
@@ -194,7 +195,9 @@ enum SettingsWindow {
         closeObserver = nil
         DispatchQueue.main.async {
             MainActor.assumeIsolated {
-                guard window == nil else { return }   // reopened meanwhile
+                // Reopened meanwhile, or the Meetings window still needs the
+                // Dock icon this one shared with it.
+                guard window == nil, !MeetingsWindow.isOpen else { return }
                 NSApp.setActivationPolicy(.accessory)
             }
         }

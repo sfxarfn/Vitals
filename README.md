@@ -65,6 +65,10 @@ Detection is push-only: macOS tells Vitals when an app opens the microphone,
 so nothing polls while you aren't on a call. It cannot see whether you're
 muted, so it doesn't show a mic state.
 
+Past calls land in the **Meetings** window, next to what was on your calendar,
+with room for a note on each. Open it from the notch's right-click menu, or from
+the Meeting page when you aren't on a call.
+
 ## Requirements
 
 - A Mac with a notch, or **Settings → Show on external displays** to draw one
@@ -152,6 +156,13 @@ Open Vitals Settings by right-clicking the notch.
   macOS then asks once per app whether Vitals may control it — choose
   **Allow**. Turning it off later lives in **System Settings → Privacy &
   Security → Automation**.
+- **Calendars**: opening **Meetings** from the notch's right-click menu asks for
+  full calendar access, which macOS requires for reading events; Vitals never
+  changes them. Google or Exchange meetings appear once that account is added in
+  **System Settings → Internet Accounts** with Calendars switched on. Turning
+  access off later lives in **System Settings → Privacy & Security →
+  Calendars**. Notes and the list of past calls are kept in
+  `~/Library/Application Support/Vitals/Meetings`.
 - **Meetings** (Google Meet and Slack Huddles in Chrome, Arc or Safari, and the
   FaceTime, Slack and Discord apps) are detected from microphone use and need no
   permission to be noticed. The first time a browser call is found, macOS asks
@@ -447,6 +458,9 @@ preferences as well, run:
 ```sh
 defaults delete com.polkka.Vitals
 ```
+
+Your meeting notes and call history stay in
+`~/Library/Application Support/Vitals/Meetings` until you delete that folder.
 
 If the copied app uses a different bundle identifier, use that identifier in the
 `defaults delete` command instead. The transferred ZIP or other installer copy

@@ -17,6 +17,7 @@ Vitals/
 │   ├── Events/                # machine-originated readings, decisions, and pills
 │   ├── Extensions/            # conditions displayed beside the current state
 │   ├── Interactions/          # hover, panel, detail views, and file shelf
+│   ├── Meetings/              # the Meetings window: calendar, history, and notes
 │   ├── Notch/                 # window, state, geometry, and root rendering
 │   └── VitalsApp.swift        # app entry point and Settings scene
 ├── Vitals.xcodeproj/          # Xcode project and build settings
@@ -121,7 +122,7 @@ surface.
 |---|---|
 | `PeekView.swift` | Shows the two summary flanks and control row on hover. |
 | `PanelView.swift` | Provides the expanded panel, navigation, shelf, and AirDrop tile. Decides the opening page: Shelf if it holds something or a file is in hand, else Meeting while a call is live, else Now Playing while something plays, else Clipboard. |
-| `MeetingPage.swift` | The Meeting feature page: "No meeting", or the live call's app, room and clock, with the way back to its window. |
+| `MeetingPage.swift` | The Meeting feature page: "No meeting" and the way to the Meetings window, or the live call's app, room and clock, with the way back to its window. |
 | `ClipboardHistory.swift` | Watches the pasteboard's change count, keeps the last twenty copies in memory, writes one back and posts the ⌘V that pastes it. |
 | `ClipboardPage.swift` | The Clipboard feature page: the latest copy in a one-third card, three older ones as rows, press to paste. |
 | `BatteryReadout.swift` | Shares battery wording and values across Peek and Panel. |

@@ -157,6 +157,26 @@ The one permission this adds is Automation for each browser, asked the first
 time that browser is used to identify a meeting. The native apps need nothing beyond the existing Accessibility
 row, and without it the click only brings the app forward.
 
+### After the call
+
+`MeetingStore` files every call as it ends: app, room, link, start and end.
+Under 30 seconds is not a call, and coming back to the same room within ten
+minutes extends the one you left. Quitting Vitals ends the open call.
+
+Calls, notes and transcripts are plain JSON in `~/Library/Application
+Support/Vitals/Meetings/`. This is the only history Vitals keeps on disk — the
+clipboard's stays in memory — because a note that did not outlive a restart
+would not be one. A file that cannot be read is renamed, never overwritten.
+Notes save half a second after typing stops, and on closing the window or
+quitting.
+
+Calendar events are read through EventKit while the Meetings window is open, and
+again when EventKit says they changed or Vitals is activated. No timer, and
+nothing is read with the window closed. Calendar access is asked for the first
+time the window opens, never at launch. A call joins an event when the event
+holds its link and the two overlap; the link alone is not enough, because a
+weekly meeting keeps one Meet code.
+
 ## Clipboard
 
 - **Begin:** at launch. The pasteboard posts nothing when it changes, so

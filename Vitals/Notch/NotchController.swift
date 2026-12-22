@@ -168,7 +168,10 @@ final class NotchController {
 
         // A meeting is an Activity the watcher infers: it replaces idle as the
         // resting state and hands it back when the call ends.
-        meetings.onChange = { [weak self] _ in
+        meetings.onChange = { [weak self] meeting in
+            // First, and whatever the notch is showing: the history must not
+            // miss a call because a pill was up when it ended.
+            MeetingStore.shared.callChanged(meeting)
             guard let self, self.atRest else { return }
             state = resting
         }
@@ -1073,6 +1076,7 @@ private struct NotchRoot: View {
             .contextMenu {
                 // Not `SettingsLink`: it opens the window without activating
                 // Vitals, so Settings landed behind the frontmost app.
+                Button("Meetings") { MeetingsWindow.open() }
                 Button("Settings…") {
                     openSettings()
                     SettingsWindow.bringForward()

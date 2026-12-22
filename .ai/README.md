@@ -97,7 +97,7 @@ belongs to — if it fits none of them, it does not belong in the notch.
 | [`Shelf.swift`](../Vitals/Interactions/Shelf.swift) | The drop box and the AirDrop plumbing. |
 | [`NowPlaying.swift`](../Vitals/Interactions/NowPlaying.swift) | Now Playing, read through ungive/mediaremote-adapter: Apple-signed `/usr/bin/perl` still holds the MediaRemote entitlement third-party apps lost in macOS 15.4. One stream for the life of the app (measured: idle perl at 0% CPU, ~33 MB), which also feeds the track-change pill; Music and Spotify over `osascript` if the adapter keeps dying. |
 | [`NowPlayingPage.swift`](../Vitals/Interactions/NowPlayingPage.swift) | The panel's second feature page: artwork (click opens the player), title, artist, a progress hairline and the transport buttons. |
-| [`MeetingPage.swift`](../Vitals/Interactions/MeetingPage.swift) | The panel's third feature page, always present — "No meeting" until a call is live — it then outranks playing music and Clipboard as the opening page, but never a held or stored file: app tile, room and clock. Tile and name are one button that returns to the call. |
+| [`MeetingPage.swift`](../Vitals/Interactions/MeetingPage.swift) | The panel's third feature page, always present — "No meeting" and a press to open the Meetings window until a call is live — it then outranks playing music and Clipboard as the opening page, but never a held or stored file: app tile, room and clock. Tile and name are one button that returns to the call. |
 | [`ClipboardHistory.swift`](../Vitals/Interactions/ClipboardHistory.swift) | The last twenty copies, in memory only: `changeCount` read on a slack timer (the pasteboard posts nothing), concealed copies skipped, a put-back marked seen so it is not filed as a new copy, and the synthetic ⌘V behind a press. |
 | [`ClipboardPage.swift`](../Vitals/Interactions/ClipboardPage.swift) | The panel's fourth feature page, always present and the opening page when no file, call or playing music outranks it: the latest copy in a card an exact third wide, the three before it as rows. A press pastes and closes the panel; ⌥ copies only. A pressed row swaps places with the card, animated; the other rows keep their order. |
 | [`MediaRemoteAdapter/`](../Vitals/Interactions/MediaRemoteAdapter) | The vendored adapter (BSD 3-Clause, licence beside it). The library ships zipped and is unpacked into Caches at runtime — Xcode recognises a Mach-O by its contents and links it whatever its extension, which made dyld abort at launch; rebuild it with [`tools/build-mediaremote-adapter.sh`](../tools/build-mediaremote-adapter.sh). |
@@ -107,6 +107,17 @@ belongs to — if it fits none of them, it does not belong in the notch.
 | File | Role |
 |---|---|
 | [`NotchExtension.swift`](../Vitals/Extensions/NotchExtension.swift) | An explicitly reported lifecycle (today: Claude), plus the activation-order allocator that gives the oldest condition the right slot and the next one the left. VPN is no longer an Extension — it is the `.vpn` Event pill and a badge on the panel's network tile. |
+
+### `Meetings/` — the Meetings window
+
+Not a notch state: an ordinary window, the one place outside Settings.
+
+| File | Role |
+|---|---|
+| [`MeetingStore.swift`](../Vitals/Meetings/MeetingStore.swift) | The history Vitals keeps itself, as JSON in Application Support: calls `MeetingWatcher` saw, notes, and the transcript format a recorder will write. |
+| [`MeetingCalendar.swift`](../Vitals/Meetings/MeetingCalendar.swift) | Calendar events through EventKit, what counts as a meeting, and joining calls to their events. Read only while the window is open. |
+| [`MeetingsWindow.swift`](../Vitals/Meetings/MeetingsWindow.swift) | Opens and closes the window. Shares the Dock-icon policy with `SettingsWindow`: the last of the two to close gives it up. |
+| [`MeetingsView.swift`](../Vitals/Meetings/MeetingsView.swift) | What the window draws: month grid, day cards, conversation and note. |
 
 [`VitalsApp.swift`](../Vitals/VitalsApp.swift) sits at the root: `@main`, the
 accessory-policy app, the Settings scene, and the debug self-checks.

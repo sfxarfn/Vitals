@@ -20,13 +20,26 @@ extension NotchView {
             } else {
                 // The page outlives the call by the moment it takes the panel
                 // to notice; say what is true rather than go blank.
-                VStack(spacing: 4) {
-                    Image(systemName: "video.slash")
-                        .font(.system(size: 16, weight: .medium))
-                    Text("No meeting")
-                        .font(.system(size: 11, design: .rounded))
+                // With no call to return to, the page is the way to past ones.
+                Button {
+                    NotchController.shared?.shrink()
+                    MeetingsWindow.open()
+                } label: {
+                    VStack(spacing: 4) {
+                        Image(systemName: "video.slash")
+                            .font(.system(size: 16, weight: .medium))
+                            .foregroundStyle(.white.opacity(0.4))
+                        Text("No meeting")
+                            .font(.system(size: 11, design: .rounded))
+                            .foregroundStyle(.white.opacity(0.4))
+                        Text("See past meetings")
+                            .font(.system(size: 11, weight: .medium, design: .rounded))
+                            .foregroundStyle(.white.opacity(0.75))
+                    }
+                    .frame(maxWidth: .infinity, maxHeight: .infinity)
+                    .contentShape(Rectangle())
                 }
-                .foregroundStyle(.white.opacity(0.4))
+                .buttonStyle(VitalsPressStyle(scales: false))
             }
         }
         .frame(maxWidth: .infinity, maxHeight: .infinity)
